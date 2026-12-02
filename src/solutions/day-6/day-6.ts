@@ -33,7 +33,7 @@ export function part1(input: string): number {
   const grid = parseGrid(input);
   const guard = new Guard(grid);
 
-  while (guard.isInBounds) {
+  while (guard.isOnGrid) {
     guard.step();
   }
 
@@ -44,7 +44,6 @@ class Guard {
   #grid: Cell[][];
   #pos: Indices;
   #orientation: Orientation;
-  isInBounds: boolean = true;
 
   constructor(grid: Cell[][]) {
     this.#grid = grid;
@@ -67,6 +66,10 @@ class Guard {
     this.#grid[i][j] = VISITED;
   }
 
+  get isOnGrid() {
+    return !isOutOfBounds(this.#grid, this.#pos);
+  }
+
   get visitedCount(): number {
     return countVisited(this.#grid);
   }
@@ -75,7 +78,7 @@ class Guard {
     const nextPos = getIndices(this.#pos, this.#orientation);
 
     if (isOutOfBounds(this.#grid, nextPos)) {
-      this.isInBounds = false;
+      this.#pos = nextPos;
       return;
     }
 
