@@ -82,9 +82,7 @@ class Guard {
     const [l, k] = nextPos;
     const nextCell = this.#grid[l][k];
 
-    if (isOrientation(nextCell)) {
-      throw new Error("Next cell cannot be of type Orientation.");
-    } else if (isObstacle(nextCell)) {
+    if (isObstacle(nextCell)) {
       this.#orientation = rotateClockwise(this.#orientation);
     } else {
       this.#pos = nextPos;
